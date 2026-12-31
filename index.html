@@ -4,136 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arjun Agarwal</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-
-  body { max-width: 700px; margin: 0 auto; padding: 48px 20px 64px;
-         font: 19px/1.65 Newsreader, Georgia, serif; color: #1f2a44; background-color: #faf8f2;
-         background-image: linear-gradient(#1f2a440f 1px, transparent 1px), linear-gradient(90deg, #1f2a440f 1px, transparent 1px);
-         background-size: 32px 32px; }
-  h1 { font-size: 44px; line-height: 1.15; }
-  h2 { font-size: 30px; line-height: 1.2; margin-top: 2em; padding-top: 1em; border-top: 1px solid #d8d3c4; }
-  a { color: #1f2a44; text-decoration-color: #7d7dff; text-underline-offset: 4px; }
-  img { display: block; max-width: 100%; margin: 1em 0; border-radius: 3px; }
-  nav { display: flex; gap: 26px; border-bottom: 1px solid #d8d3c4; margin: 24px 0 8px; }
-  nav a { padding: 6px 0; text-decoration: none; border-bottom: 3px solid transparent; }
-  nav a[aria-current] { border-bottom-color: #7d7dff; }
-  [hidden] { display: none; }
-  h2:first-child { border-top: 0; padding-top: 0; margin-top: 1em; }
-  .note { font: 500 25px/1.2 Caveat, cursive; color: #7d7dff; margin: -0.6em 0 0.8em; }
-
-  body { max-width: none; margin: 0; padding: 0; }
-  .top { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; }
-  .top strong { font-size: 24px; padding: 12px 0; }
-  .top nav { margin: 0; border: 0; }
-  .top nav a { padding: 12px 0 9px; }
-  .sky { position: relative; height: clamp(160px, 28vw, 300px); }
-  .sky svg, .sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
-  aside { font-size: 17px; }
-  aside img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-top: 0; }
-  aside h1 { font-size: 30px; margin: 0 0 14px; }
-  aside .note { margin: 0 0 16px; }
-  aside a { display: block; margin: 4px 0; }
-  main h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
-  @media (max-width: 720px) { .wrap { grid-template-columns: 1fr; gap: 24px; } }
-</style>
+<meta name="description" content="High school student in Seattle building accessible tools to measure and understand the world around us.">
+<link rel="canonical" href="https://arjun-agarwal7.github.io/">
+<meta property="og:title" content="Arjun Agarwal">
+<meta property="og:description" content="High school student in Seattle building accessible tools to measure and understand the world around us.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top">
-<strong>Arjun Agarwal</strong>
-<nav>
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#more">More</a>
-</nav>
+<header>
+<a href="/">Arjun Agarwal</a>
+<nav><a href="/" aria-current=page>Home</a> <a href="/projects/">Projects</a> <a href="/agriscout/">AgriScout</a> <a href="/about/">About</a></nav>
 </header>
-<div class="sky">
-<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a drone flying over a field at night">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1230"/><stop offset=".65" stop-color="#2b2d6b"/><stop offset="1" stop-color="#7d7dff"/></linearGradient></defs>
-<rect width="1200" height="300" fill="url(#g)"/>
-<g fill="#fff"><circle cx="663" cy="214" r="1.2" opacity="0.77"/><circle cx="148" cy="178" r="0.7" opacity="0.59"/><circle cx="118" cy="203" r="0.9" opacity="0.37"/><circle cx="888" cy="74" r="0.9" opacity="0.41"/><circle cx="869" cy="5" r="1.8" opacity="0.43"/><circle cx="457" cy="126" r="1.8" opacity="0.97"/><circle cx="1181" cy="114" r="0.7" opacity="0.98"/><circle cx="95" cy="107" r="0.9" opacity="0.54"/><circle cx="295" cy="103" r="1.8" opacity="0.55"/><circle cx="370" cy="11" r="1.8" opacity="0.77"/><circle cx="762" cy="11" r="0.7" opacity="0.72"/><circle cx="421" cy="92" r="1.8" opacity="0.63"/><circle cx="643" cy="85" r="1.2" opacity="0.59"/><circle cx="508" cy="170" r="0.9" opacity="0.40"/><circle cx="614" cy="99" r="1.2" opacity="0.82"/><circle cx="589" cy="120" r="0.7" opacity="0.43"/><circle cx="856" cy="22" r="1.2" opacity="0.45"/><circle cx="1001" cy="74" r="0.7" opacity="0.85"/><circle cx="1173" cy="169" r="1.2" opacity="0.57"/><circle cx="717" cy="116" r="1.8" opacity="0.87"/><circle cx="140" cy="183" r="1.2" opacity="0.66"/><circle cx="133" cy="6" r="1.2" opacity="0.77"/><circle cx="912" cy="44" r="1.2" opacity="0.93"/><circle cx="710" cy="1" r="1.2" opacity="0.58"/><circle cx="239" cy="91" r="0.9" opacity="0.85"/><circle cx="264" cy="155" r="1.2" opacity="0.60"/><circle cx="1016" cy="8" r="1.2" opacity="0.61"/><circle cx="569" cy="195" r="1.2" opacity="0.91"/><circle cx="570" cy="146" r="1.2" opacity="0.79"/><circle cx="779" cy="217" r="0.9" opacity="0.40"/><circle cx="309" cy="34" r="0.9" opacity="0.36"/><circle cx="373" cy="40" r="0.7" opacity="0.44"/><circle cx="1094" cy="62" r="1.8" opacity="0.56"/><circle cx="257" cy="142" r="1.8" opacity="0.97"/><circle cx="110" cy="83" r="1.8" opacity="0.61"/><circle cx="817" cy="68" r="1.2" opacity="0.76"/><circle cx="127" cy="26" r="0.9" opacity="0.64"/><circle cx="225" cy="56" r="0.7" opacity="0.42"/><circle cx="1160" cy="19" r="0.7" opacity="0.97"/><circle cx="52" cy="7" r="0.9" opacity="0.75"/><circle cx="304" cy="127" r="1.2" opacity="0.74"/><circle cx="971" cy="15" r="1.2" opacity="1.00"/><circle cx="954" cy="88" r="1.2" opacity="0.41"/><circle cx="209" cy="158" r="1.2" opacity="0.66"/><circle cx="330" cy="97" r="0.9" opacity="0.97"/><circle cx="1081" cy="61" r="1.8" opacity="0.94"/><circle cx="1081" cy="47" r="0.7" opacity="0.80"/><circle cx="534" cy="97" r="0.9" opacity="0.58"/><circle cx="456" cy="101" r="1.8" opacity="0.56"/><circle cx="456" cy="121" r="0.9" opacity="0.87"/><circle cx="820" cy="155" r="0.9" opacity="0.48"/><circle cx="1009" cy="59" r="0.7" opacity="0.99"/><circle cx="572" cy="86" r="0.9" opacity="0.80"/><circle cx="705" cy="80" r="1.2" opacity="0.97"/><circle cx="746" cy="8" r="0.7" opacity="0.50"/><circle cx="402" cy="56" r="1.2" opacity="0.76"/><circle cx="3" cy="88" r="1.2" opacity="0.87"/><circle cx="173" cy="181" r="0.7" opacity="0.94"/><circle cx="408" cy="88" r="0.9" opacity="0.63"/><circle cx="680" cy="9" r="1.2" opacity="0.65"/><circle cx="173" cy="151" r="0.9" opacity="1.00"/><circle cx="56" cy="19" r="1.2" opacity="0.87"/><circle cx="299" cy="121" r="1.8" opacity="0.99"/><circle cx="717" cy="20" r="1.8" opacity="0.44"/><circle cx="29" cy="171" r="0.7" opacity="0.69"/><circle cx="285" cy="77" r="0.9" opacity="0.89"/><circle cx="432" cy="2" r="0.9" opacity="0.54"/><circle cx="492" cy="161" r="1.2" opacity="0.52"/><circle cx="858" cy="181" r="0.7" opacity="0.94"/><circle cx="724" cy="199" r="1.8" opacity="0.88"/><circle cx="1058" cy="74" r="1.8" opacity="0.43"/><circle cx="310" cy="99" r="0.7" opacity="0.92"/><circle cx="375" cy="120" r="0.9" opacity="0.46"/><circle cx="969" cy="123" r="0.7" opacity="0.71"/><circle cx="667" cy="139" r="1.8" opacity="0.71"/><circle cx="217" cy="195" r="0.7" opacity="0.51"/><circle cx="567" cy="3" r="0.7" opacity="0.68"/><circle cx="1150" cy="2" r="0.7" opacity="0.64"/><circle cx="1035" cy="119" r="0.9" opacity="0.80"/><circle cx="926" cy="95" r="1.2" opacity="0.68"/><circle cx="507" cy="144" r="1.2" opacity="0.95"/><circle cx="414" cy="183" r="0.9" opacity="0.62"/><circle cx="803" cy="79" r="0.7" opacity="0.79"/><circle cx="877" cy="7" r="1.2" opacity="0.86"/><circle cx="316" cy="212" r="1.2" opacity="0.44"/><circle cx="281" cy="220" r="0.9" opacity="0.84"/><circle cx="192" cy="69" r="1.2" opacity="0.46"/><circle cx="458" cy="21" r="1.2" opacity="1.00"/><circle cx="827" cy="56" r="0.9" opacity="0.58"/><circle cx="188" cy="150" r="0.7" opacity="0.57"/><circle cx="939" cy="79" r="0.7" opacity="0.60"/><circle cx="1059" cy="124" r="1.8" opacity="0.97"/><circle cx="231" cy="225" r="0.9" opacity="0.98"/><circle cx="214" cy="9" r="1.2" opacity="0.38"/><circle cx="371" cy="42" r="0.9" opacity="0.88"/><circle cx="529" cy="71" r="1.8" opacity="0.95"/><circle cx="1168" cy="92" r="1.2" opacity="0.41"/><circle cx="117" cy="171" r="0.9" opacity="0.63"/><circle cx="148" cy="41" r="0.7" opacity="0.76"/><circle cx="533" cy="9" r="0.9" opacity="0.39"/><circle cx="249" cy="82" r="1.2" opacity="1.00"/><circle cx="855" cy="208" r="1.2" opacity="0.75"/><circle cx="88" cy="99" r="0.9" opacity="0.96"/><circle cx="330" cy="40" r="0.9" opacity="0.48"/><circle cx="638" cy="125" r="1.8" opacity="0.84"/><circle cx="593" cy="80" r="0.9" opacity="0.53"/><circle cx="37" cy="228" r="0.7" opacity="0.36"/><circle cx="1035" cy="105" r="0.9" opacity="0.68"/><circle cx="503" cy="210" r="0.7" opacity="0.78"/><circle cx="885" cy="133" r="1.8" opacity="0.89"/><circle cx="805" cy="221" r="1.2" opacity="0.80"/><circle cx="470" cy="57" r="0.9" opacity="0.61"/><circle cx="711" cy="224" r="0.9" opacity="0.36"/><circle cx="523" cy="76" r="0.7" opacity="0.40"/><circle cx="780" cy="192" r="1.2" opacity="0.74"/><circle cx="600" cy="4" r="0.9" opacity="0.45"/><circle cx="913" cy="0" r="1.2" opacity="0.98"/><circle cx="1120" cy="53" r="0.7" opacity="0.98"/><circle cx="633" cy="31" r="0.9" opacity="0.35"/><circle cx="781" cy="9" r="1.2" opacity="0.68"/><circle cx="411" cy="37" r="0.7" opacity="0.41"/><circle cx="183" cy="18" r="1.8" opacity="0.38"/><circle cx="46" cy="48" r="0.9" opacity="0.40"/><circle cx="1083" cy="187" r="0.9" opacity="0.78"/><circle cx="797" cy="162" r="1.2" opacity="0.45"/><circle cx="296" cy="3" r="1.8" opacity="0.76"/><circle cx="1035" cy="17" r="1.8" opacity="0.84"/><circle cx="1164" cy="181" r="0.7" opacity="0.89"/><circle cx="1196" cy="171" r="0.9" opacity="0.41"/><circle cx="85" cy="16" r="1.2" opacity="0.97"/><circle cx="771" cy="182" r="1.8" opacity="0.38"/><circle cx="38" cy="125" r="0.9" opacity="0.67"/><circle cx="6" cy="83" r="0.7" opacity="0.84"/><circle cx="1030" cy="199" r="0.7" opacity="0.78"/><circle cx="135" cy="157" r="1.2" opacity="0.51"/><circle cx="152" cy="185" r="0.9" opacity="0.82"/><circle cx="420" cy="34" r="1.2" opacity="0.67"/><circle cx="783" cy="8" r="1.2" opacity="0.85"/><circle cx="406" cy="8" r="0.9" opacity="0.57"/><circle cx="623" cy="123" r="0.9" opacity="0.36"/><circle cx="124" cy="89" r="0.7" opacity="0.80"/><circle cx="1002" cy="46" r="1.8" opacity="0.54"/><circle cx="954" cy="85" r="0.7" opacity="1.00"/><circle cx="1124" cy="28" r="0.7" opacity="0.96"/><circle cx="35" cy="45" r="0.7" opacity="0.88"/><circle cx="920" cy="228" r="1.2" opacity="0.49"/><circle cx="431" cy="7" r="0.7" opacity="0.44"/><circle cx="1073" cy="40" r="1.2" opacity="0.44"/><circle cx="1041" cy="43" r="0.7" opacity="0.81"/><circle cx="473" cy="92" r="1.2" opacity="0.61"/><circle cx="325" cy="0" r="1.2" opacity="0.79"/><circle cx="830" cy="48" r="0.9" opacity="0.62"/><circle cx="770" cy="51" r="1.2" opacity="0.35"/><circle cx="692" cy="183" r="0.7" opacity="0.96"/><circle cx="400" cy="148" r="1.2" opacity="0.51"/><circle cx="133" cy="68" r="1.8" opacity="0.40"/><circle cx="876" cy="159" r="0.7" opacity="0.53"/><circle cx="105" cy="181" r="1.2" opacity="0.76"/><circle cx="304" cy="37" r="1.2" opacity="0.63"/><circle cx="646" cy="26" r="1.2" opacity="0.86"/><circle cx="876" cy="196" r="1.2" opacity="0.94"/><circle cx="1134" cy="105" r="0.7" opacity="0.38"/><circle cx="841" cy="81" r="0.9" opacity="0.77"/><circle cx="586" cy="89" r="1.8" opacity="0.43"/><circle cx="967" cy="73" r="1.2" opacity="0.54"/><circle cx="532" cy="71" r="0.9" opacity="0.55"/><circle cx="1141" cy="136" r="0.7" opacity="0.46"/><circle cx="331" cy="7" r="1.8" opacity="0.94"/><circle cx="1018" cy="105" r="1.2" opacity="0.94"/><circle cx="921" cy="76" r="1.8" opacity="0.48"/></g>
-<g transform="translate(760 100) rotate(-6)" stroke="#faf8f2" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M-34 0h68M-34 0v-7M34 0v-7M-50-8h32M18-8h32M-10 12l-5 10M10 12l5 10"/><rect x="-13" y="-4" width="26" height="16" rx="3"/></g>
-<path d="M0 262Q300 232 620 262T1200 248V300H0Z" fill="#14172f"/>
-<g stroke="#14172f" fill="#14172f" stroke-width="2"><path d="M8 264v-21m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M36 262v-14m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M67 259v-21m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M103 257v-22m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M139 255v-13m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M173 253v-12m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M205 252v-16m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M240 251v-15m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M269 250v-19m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M308 250v-20m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M341 250v-18m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M378 251v-14m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M405 251v-22m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M438 253v-20m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M476 254v-12m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M514 256v-13m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M540 258v-21m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M572 261v-16m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M618 265v-12m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M644 267v-19m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M683 271v-18m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M719 273v-18m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M748 275v-21m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M783 276v-14m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M815 277v-13m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M844 277v-14m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M885 277v-15m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M916 276v-22m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M952 275v-22m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M984 274v-18m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M1022 271v-18m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M1057 268v-17m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M1090 265v-21m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M1122 261v-21m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M1153 258v-17m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/><path d="M1194 252v-12m0 4q-9-2-11-10q9 0 11 10q2-10 12-12q-2 10-12 12"/></g>
-</svg>
-<img onerror="this.remove()" src="images/header.jpg" alt="">
-</div>
-<div class="wrap">
-<aside>
-<img onerror="this.remove()" src="images/me.jpg" alt="Arjun">
-<h1>Arjun Agarwal</h1>
-<p class="note">makes things that may or may not work</p>
-<a href="https://github.com/Arjun-Agarwal7">GitHub</a>
-<a href="mailto:29aagarwal@gmail.com">Email</a>
-<a href="https://linkedin.com/in/29aagarwal">LinkedIn</a>
-</aside>
+<img class="sky" src="/images/sky.svg" alt="Drawing of a drone flying over a field at night">
 <main>
-<section data-tab="about">
-<h2>About me</h2>
-<p>I'm a sophomore at Lakeside School in Seattle. I'm interested in problems that are hard to see, like early stress in a crop or missing nutrients in soil, and in building tools that make them easier to measure.</p>
-<p>My work spans machine learning, app development and hardware. I also compose music and play guitar.</p>
-<p><b>Skills:</b> Python, Java, Dart, Flutter, CAD, 3D printing, woodworking and welding.</p>
-</section>
-<section data-tab="projects">
-<h2 id="agriscout">AgriScout</h2>
-<p class="note">Independent research, June 2026 to present</p>
-<img onerror="this.remove()" src="images/agriscout.gif" alt="AgriScout checking a leaf">
-<p>AgriScout detects crop stress from a photo of a leaf and works without an internet connection.</p>
-<p>I began the project at a Lemelson-MIT camp with guidance from mentors. The model is a lightweight neural network (EfficientNet-B0) that classifies a leaf as stressed or not. At 9.4 MB, it runs on a phone and returns a prediction in about 16 ms.</p>
-<p>I later worked on improving its accuracy and tested a separate classifier for cassava diseases, where limited training data was the main constraint. I am now extending the research to time-series data, to study whether changes in a plant over time reveal stress.</p>
-<p><a href="https://agriscout.lovable.app">Try the app</a></p>
-
-
-<h2 id="drone">The drone</h2>
-<p class="note">Hardware for AgriScout</p>
-<img onerror="this.remove()" src="images/drone.jpg" alt="My drone">
-<p>Photographing plants one at a time does not scale, so I built a drone to carry the model, using a Holybro X500 frame and a Raspberry Pi 5.</p>
-<p>I worked through motor controller calibration, arming errors and rangefinder integration, and analyzed flight logs after a crash. The drone flies. Autonomous field scouting is still in progress.</p>
-
-
-<h2 id="vitalz">Vitalz</h2>
-<p class="note">Stardew Labs. Bronze Medal, GENIUS Olympiad.</p>
-<img onerror="this.remove()" src="images/vitalz.jpg" alt="Vitalz">
-<p>I co-founded Stardew Labs to make crop diagnostics accessible to small-scale farmers. Our product, Vitalz, is a $1 strip that combines chemical sensing with AI-based analysis to assess soil nutrients.</p>
-
-
-<h2 id="farm">Every Home a Mini-Farm</h2>
-<p class="note">The Bellevue Urban Garden, October 2026 to present</p>
-<img onerror="this.remove()" src="images/farm.jpg" alt="Every Home a Mini-Farm">
-<p>As a volunteer and technical lead, I am developing a digital platform that helps households start and manage mini-farms, supporting a grassroots effort to grow more food locally.</p>
-</section>
-<section data-tab="more">
-<h2 id="before">Older builds</h2>
-<p class="note">Before high school</p>
-<img onerror="this.remove()" src="images/guitar.jpg" alt="The electric guitar I built">
-<p>I built my own watch around third grade, and a few years later an electric guitar from wood and parts.</p>
-
-
-<h2 id="now">Clubs and community</h2>
-<p><b>Lakeside Engineering and Design Club, President.</b> We design and build mechanical, electrical and software projects. I lead collaborative builds and mentor younger students.</p>
-<p><b>Living Lab, Founder.</b> A student-led lab that studies everyday campus behavior through controlled experiments, including whether simple interventions help students drink more water.</p>
-<p><b>City of Mercer Island, Sustainability Volunteer.</b> Under the city's Climate Action Plan, I ran customer, vendor and waste audits at the farmers market to develop recommendations for composting and recycling.</p>
-
-
-<h2 id="awards">Awards</h2>
-<p><b>Commendation, John Locke Global Essay Prize</b> (Oct 2026), for "Should We Be Polite to ChatGPT?"</p>
-<p><b>Bronze Medal, GENIUS Olympiad</b> (Jun 2026), for Vitalz.</p>
-<p><b>CREST Gold Award</b> (Feb 2026), for research on the carbon footprint of home gardens.</p>
-
-</section>
-</main>
+<div class="intro">
+<figure class="portrait"><img src="/images/me.jpg" alt="Arjun Agarwal" onerror="this.parentNode.remove()"></figure>
+<div>
+<h1>Arjun Agarwal</h1>
+<p class="note">I like making things that may or may not work.</p>
+<p>I'm a high school student interested in building accessible technologies that help us measure, understand, and improve the world around us.</p>
+<p class="links"><a href="https://github.com/Arjun-Agarwal7">GitHub</a> <a href="https://www.linkedin.com/in/29aagarwal/">LinkedIn</a> <a href="mailto:29aagarwal@gmail.com">Email</a></p>
 </div>
-<script>
-function show() {
-  var id = location.hash.slice(1);
-  if (!['projects', 'more'].includes(id)) id = 'about';
-  document.querySelectorAll('[data-tab]').forEach(s => s.hidden = s.dataset.tab !== id);
-  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  scrollTo(0, 0);
-}
-addEventListener('hashchange', show);
-show();
-</script>
+</div>
+
+<h2>About me</h2>
+<p>I'm a sophomore at Lakeside School in Seattle.</p>
+<p>Wondering whether growing oranges in my backyard was more sustainable than buying them at a grocery store led to building a Backyard Carbon Calculator. That sparked an interest in soil science, then affordable crop diagnostics, and now early crop stress detection. Learning to play guitar somehow turned into a two-year project to build my own electric guitar.</p>
+<p>I enjoy following my curiosity, especially when answering one question leads to an even more interesting one.</p>
+<p><a href="/about/">More about me</a></p>
+
+<h2>Featured projects</h2>
+<div class="grid">
+<article>
+<figure><img src="/images/agriscout.jpg" alt="AgriScout checking a plant" onerror="this.parentNode.remove()"></figure>
+<h3><a href="/agriscout/">AgriScout</a></h3>
+<p class="status">Machine learning, computer vision, sustainable agriculture</p>
+<p>Can an ordinary smartphone help farmers recognize crop stress before it's too late? I trained a lightweight neural network on 36,952 images and tested it against a much larger benchmark. I'm now exploring whether tracking a plant over time can reveal stress earlier.</p>
+<p class="facts">9.4 MB model. 96.6% accuracy on 119 held-out lettuce photos.</p>
+</article>
+<article>
+<figure><img src="/images/vitalz.jpg" alt="Vitalz test strips and app" onerror="this.parentNode.remove()"></figure>
+<h3><a href="/projects/#vitalz">Vitalz</a></h3>
+<p class="status">Applied AI, soil science, affordable diagnostics</p>
+<p>What if farmers could test their soil for just $1? My teammate and I are developing Vitalz, which combines chemical test strips with smartphone-based analysis. I work on the machine learning and software that interpret the strips.</p>
+<p class="facts">2026 GENIUS Olympiad Bronze Medal. Testing is ongoing.</p>
+</article>
+<article>
+<figure><img src="/images/carbon-calculator.jpg" alt="Backyard sensor setup" onerror="this.parentNode.remove()"></figure>
+<h3><a href="/projects/#backyard-carbon-calculator">Backyard Carbon Calculator</a></h3>
+<p class="status">Sustainability, sensors, environmental research</p>
+<p>Is growing food in my backyard actually more sustainable than buying it? I developed a calculator that estimates the net carbon footprint of a home garden, combining sensor measurements with biomass modeling.</p>
+<p class="facts">CREST Gold Award.</p>
+</article>
+<article>
+<figure><img src="/images/farmers-market.jpg" alt="Waste station at the Mercer Island Farmers Market" onerror="this.parentNode.remove()"></figure>
+<h3><a href="/projects/#farmers-market-waste-audit">Farmers Market Waste Audit</a></h3>
+<p class="status">Field research, data analysis, sustainability</p>
+<p>I spent four Sundays studying how customers and vendors sorted waste at the Mercer Island Farmers Market, then submitted a report with recommendations to the city.</p>
+<p class="facts">72 disposal events, 10 vendor interviews, 17 waste bags.</p>
+</article>
+</div>
+<p style="margin-top:32px"><a href="/projects/">View all projects</a></p>
+
+<h2>Beyond STEM</h2>
+<p>When I'm not experimenting with plants, training models, or building something, I enjoy playing guitar, composing music, and practicing archery.</p>
+<p><a href="/about/#beyond-stem">Explore my interests</a></p>
+</main>
+<footer>
+<hr>
+<p class="links">Arjun Agarwal &nbsp; <a href="https://github.com/Arjun-Agarwal7">GitHub</a> <a href="https://www.linkedin.com/in/29aagarwal/">LinkedIn</a> <a href="mailto:29aagarwal@gmail.com">Email</a></p>
+</footer>
 </body>
 </html>

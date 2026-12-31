@@ -2,20 +2,16 @@
 
 Source for my personal site: https://arjun-agarwal7.github.io
 
-I build tools that make hard-to-see problems easier to measure.
+- [Projects](https://arjun-agarwal7.github.io/projects/)
+- [AgriScout research](https://arjun-agarwal7.github.io/agriscout/)
+- [About](https://arjun-agarwal7.github.io/about/)
 
-## Featured work
+## How it works
 
-- **[AgriScout](https://agriscout.lovable.app):** offline crop stress detection from a leaf photo
-- **Vitalz:** a low-cost soil nutrient strip from Stardew Labs, which I co-founded
-- **Every Home a Mini-Farm:** a platform in development to help households manage mini-farms
+Plain HTML and one stylesheet (`style.css`), hosted on GitHub Pages. No build step.
 
-## About this repository
+Photos go in `images/`. A photo that hasn't been added yet is hidden, so the page still looks right. File names the pages look for:
 
-A single static page (`index.html`) hosted on GitHub Pages. Pictures go in `images/`.
+`me.jpg` `agriscout.jpg` `heatmap.jpg` `app-screens.jpg` `greenhouse.jpg` `time-series.jpg` `vitalz.jpg` `carbon-calculator.jpg` `farmers-market.jpg` `drone.jpg` `opencanvas.jpg` `guitar.jpg` `living-lab.jpg` `mini-farm.jpg` `playing-guitar.jpg` `archery.jpg`
 
 Built with help from AI (Claude).
-
-## Contact
-
-[29aagarwal@gmail.com](mailto:29aagarwal@gmail.com) | [LinkedIn](https://linkedin.com/in/29aagarwal)

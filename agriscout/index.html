@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriScout | Arjun Agarwal</title>
+<meta name="description" content="Independent research on detecting crop stress with a smartphone and lightweight AI.">
+<link rel="canonical" href="https://arjun-agarwal7.github.io/agriscout/">
+<meta property="og:title" content="AgriScout | Arjun Agarwal">
+<meta property="og:description" content="Independent research on detecting crop stress with a smartphone and lightweight AI.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<a href="/">Arjun Agarwal</a>
+<nav><a href="/">Home</a> <a href="/projects/">Projects</a> <a href="/agriscout/" aria-current=page>AgriScout</a> <a href="/about/">About</a></nav>
+</header>
+<img class="sky" src="/images/sky.svg" alt="Drawing of a drone flying over a field at night">
+<main>
+<h1 id="overview">AgriScout</h1>
+<p class="note">Can a smartphone help us understand plant health?</p>
+<p>AgriScout is my independent research project on making AI-powered plant monitoring accessible to smaller growers and home gardeners, using inexpensive hardware and lightweight AI.</p>
+<p class="jump"><a href="#v1">V1: Stress detection</a> <a href="#v2">V2: Early detection</a> <a href="#future">Future directions</a> <a href="#resources">Resources</a></p>
+<figure><img src="/images/agriscout.jpg" alt="AgriScout checking a plant" onerror="this.parentNode.remove()"></figure>
+
+<h2>Why I started</h2>
+<p>While I was volunteering at The Bellevue Urban Garden (tBUG), Maybin, the lead farmer, showed me some wilting lettuce and described the challenge of identifying crop stress as "farming blind." Farmers often rely on visual inspections and educated guesses, sometimes recognizing problems too late. I wondered whether something they already carried in their pockets could help. My initial idea was simple: train AI to recognize plant stress. How hard could it be?</p>
+
+<h2 id="v1">V1: Detecting crop stress from images</h2>
+<p class="status">Summer to October 2026. Working model and offline app. Research manuscript submitted in October 2026.</p>
+<table>
+<tr><td>36,952</td><td>training images</td></tr>
+<tr><td>78,432</td><td>images in the benchmark, from seven public sources</td></tr>
+<tr><td>96.6%</td><td>accuracy on held-out lettuce photos (115 of 119)</td></tr>
+<tr><td>0.992</td><td>macro-AUC across the five sources that could be scored</td></tr>
+<tr><td>9.4 MB</td><td>model size</td></tr>
+<tr><td>~16 ms</td><td>per photo on one desktop CPU thread</td></tr>
+</table>
+
+<h3>What I wanted to find out</h3>
+<p>Could I build a model that recognizes visible crop stress across different plant species and is small enough to run on a smartphone without internet? I was interested not just in getting good results on a single dataset, but in what happens when the model meets plants it has never seen before.</p>
+
+<h3>Building the model</h3>
+<p>My first model did well on lettuce photos but scored worse than random guessing on a plant species it hadn't seen. That was an important lesson: doing well on one dataset is not the same as being useful in the real world. I expanded my training data from 208 to 36,952 images and assembled a much larger benchmark to test against.</p>
+<p>Using Python and PyTorch, I experimented with leaf segmentation and different model architectures. DINOv2 was about 330 MB, too large for the kind of app I wanted, and it dropped to 64% accuracy on unfamiliar sources. I eventually modified EfficientNet-B0, combining average and maximum pooling to capture both the overall appearance of a leaf and small, localized symptoms.</p>
+<figure><svg viewBox="0 0 880 150" role="img" aria-label="Model pipeline: leaf photo, EfficientNet-B0, average and max pooling, stress score"><rect x="20" y="25" width="180" height="100" fill="#f1f0ff" stroke="#7d7dff" stroke-width="2"/><text x="110" y="58" font-size="20" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Leaf photo</text><text x="110" y="84" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">resized and cropped</text><text x="110" y="105" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">to 224 x 224</text><path d="M204 75h28m-8-6 8 6-8 6" fill="none" stroke="#1f2a44" stroke-width="2"/><rect x="240" y="25" width="180" height="100" fill="#f1f0ff" stroke="#7d7dff" stroke-width="2"/><text x="330" y="58" font-size="20" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">EfficientNet-B0</text><text x="330" y="84" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">finds visual</text><text x="330" y="105" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">patterns</text><path d="M424 75h28m-8-6 8 6-8 6" fill="none" stroke="#1f2a44" stroke-width="2"/><rect x="460" y="25" width="180" height="100" fill="#f1f0ff" stroke="#7d7dff" stroke-width="2"/><text x="550" y="58" font-size="20" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Two poolings</text><text x="550" y="84" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">average: whole leaf</text><text x="550" y="105" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">max: strongest spot</text><path d="M644 75h28m-8-6 8 6-8 6" fill="none" stroke="#1f2a44" stroke-width="2"/><rect x="680" y="25" width="180" height="100" fill="#f1f0ff" stroke="#7d7dff" stroke-width="2"/><text x="770" y="58" font-size="20" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Output</text><text x="770" y="84" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">stress score</text><text x="770" y="105" font-size="16" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">from 0 to 100%</text></svg><figcaption>How a photo becomes a stress score.</figcaption></figure>
+
+<h3>Testing it honestly</h3>
+<p>A model can cheat by learning which dataset a photo came from instead of whether the plant is stressed. To rule that out, I scored each source separately and averaged the results. Two of the seven sources only had healthy or only had stressed plants, so they couldn't be scored this way.</p>
+<p>When I went back through my own results in October, I found several mistakes. An earlier lettuce accuracy had come from a different model, and I had overcounted the number of species. The numbers on this page are the corrected ones.</p>
+
+<h3>What the model can and can't tell us</h3>
+<p>The model flags visible signs of stress. It does not diagnose the cause. I used Grad-CAM++ to see which parts of an image influenced a prediction, which helps me check whether the model is looking at the plant or at something in the background.</p>
+<figure><img src="/images/heatmap.jpg" alt="A leaf photo beside its Grad-CAM++ heatmap" onerror="this.parentNode.remove()"></figure>
+<p>There are clear limits. The lettuce test set is small. Cassava was the weakest source, with an AUC of 0.972. Tomato was the only species I held out of training completely, so I can't claim the model works on every crop. Difficult angles and lighting can also shift a score.</p>
+
+<h3>Making it usable</h3>
+<p>I built a mobile app that runs the AI on the device, without internet. You photograph a leaf and see a result with a heatmap showing where the model looked. The app version in my code identifies cassava diseases, using a separate model from the general stress detector above.</p>
+<figure><img src="/images/app-screens.jpg" alt="Screens from the AgriScout app" onerror="this.parentNode.remove()"></figure>
+
+<h3>What V1 could not answer</h3>
+<p>V1 looks at images one at a time. It can recognize patterns associated with visible stress, but it doesn't know how a particular plant has changed over the past few days. That led me to a new question: could comparing a plant with its own earlier images help identify stress sooner?</p>
+
+<h2 id="v2">V2: Detecting stress earlier</h2>
+<p class="status">October 2026 to present. Research in progress.</p>
+<h3>Research question</h3>
+<p>Can sequences of ordinary smartphone images reveal water or nutrient stress earlier than a model that analyzes each image independently?</p>
+<h3>Learning from public datasets</h3>
+<p>I started with publicly available image datasets that follow plants over time. One is IoT4Lettuce, which tracks lettuce grown under different irrigation and nutrient conditions. I'm using it to explore how a temporal model might learn patterns of growth and change.</p>
+<h3>Building my own greenhouse dataset</h3>
+<p>I set up a backyard greenhouse experiment with 18 Buttercrunch lettuce plants in three groups of six. I took baseline images before the treatments began, and each plant is photographed twice a day.</p>
+<figure><svg viewBox="0 0 880 170" role="img" aria-label="Experiment: 18 lettuce plants in three groups of six: healthy comparison, water stress, nutrient stress"><rect x="20" y="15" width="260" height="140" fill="none" stroke="#d8d3c4" stroke-width="2"/><text x="150" y="44" font-size="19" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Healthy comparison</text><circle cx="85" cy="76" r="17" fill="#2f8f62"/><text x="85" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H1</text><circle cx="150" cy="76" r="17" fill="#2f8f62"/><text x="150" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H2</text><circle cx="215" cy="76" r="17" fill="#2f8f62"/><text x="215" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H3</text><circle cx="85" cy="122" r="17" fill="#2f8f62"/><text x="85" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H4</text><circle cx="150" cy="122" r="17" fill="#2f8f62"/><text x="150" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H5</text><circle cx="215" cy="122" r="17" fill="#2f8f62"/><text x="215" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H6</text><rect x="310" y="15" width="260" height="140" fill="none" stroke="#d8d3c4" stroke-width="2"/><text x="440" y="44" font-size="19" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Water stress</text><circle cx="375" cy="76" r="17" fill="#4b7fc4"/><text x="375" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W1</text><circle cx="440" cy="76" r="17" fill="#4b7fc4"/><text x="440" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W2</text><circle cx="505" cy="76" r="17" fill="#4b7fc4"/><text x="505" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W3</text><circle cx="375" cy="122" r="17" fill="#4b7fc4"/><text x="375" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W4</text><circle cx="440" cy="122" r="17" fill="#4b7fc4"/><text x="440" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W5</text><circle cx="505" cy="122" r="17" fill="#4b7fc4"/><text x="505" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W6</text><rect x="600" y="15" width="260" height="140" fill="none" stroke="#d8d3c4" stroke-width="2"/><text x="730" y="44" font-size="19" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Nutrient stress</text><circle cx="665" cy="76" r="17" fill="#c08a2e"/><text x="665" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N1</text><circle cx="730" cy="76" r="17" fill="#c08a2e"/><text x="730" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N2</text><circle cx="795" cy="76" r="17" fill="#c08a2e"/><text x="795" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N3</text><circle cx="665" cy="122" r="17" fill="#c08a2e"/><text x="665" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N4</text><circle cx="730" cy="122" r="17" fill="#c08a2e"/><text x="730" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N5</text><circle cx="795" cy="122" r="17" fill="#c08a2e"/><text x="795" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N6</text></svg><figcaption>Three groups, six plants each. Every plant has its own ID.</figcaption></figure>
+<figure><img src="/images/greenhouse.jpg" alt="The greenhouse experiment" onerror="this.parentNode.remove()"></figure>
+<figure><img src="/images/time-series.jpg" alt="The same plant photographed over several days" onerror="this.parentNode.remove()"></figure>
+<p>Real plants are messier than datasets. Slugs damaged some of them, and holes and brown edges could easily look like stress to a model, so I record which plants were hit and when.</p>
+<h3>Current status</h3>
+<p>I'm analyzing the data and evaluating different approaches to temporal modeling. I have not yet established whether the temporal model can reliably detect stress earlier, or whether it generalizes to other crops and growing conditions.</p>
+
+<h2 id="future">Future directions</h2>
+<p>I hope to eventually integrate AgriScout into the <a href="/projects/#mini-farm">Every Home a Mini-Farm</a> platform, helping households become more confident growers while contributing images of their plants over time. This could let me explore transfer learning to extend the early detection model to other crops.</p>
+<p>I'm also interested in whether a history of observations for each plant could help growers, and whether aerial imaging could make larger areas easier to monitor. My <a href="/projects/#drone">AgriScout drone</a> is a separate prototype for exploring that. These are future directions, not things the current app does.</p>
+
+<h2 id="resources">Resources</h2>
+<p><b>Research manuscript.</b> <i>AgriScout: An Offline Smartphone System for Crop Stress Detection Using a Lightweight CNN.</i> Submitted to the International Journal of High School Research, October 2026. Not yet published.</p>
+<p><b>Code and app demo.</b> Available on request by <a href="mailto:29aagarwal@gmail.com">email</a>.</p>
+<h3>Acknowledgements</h3>
+<p>Thank you to Maybin Chisebuka and the farmers at The Bellevue Urban Garden for introducing me to the practical challenges of growing food. Thank you to the mentors who guided me, including at the Lemelson-MIT camp where I worked on the first version of the model, and to my family, who help photograph the plants.</p>
+<p>I used AI tools, including Claude, to help write code and check results.</p>
+</main>
+<footer>
+<hr>
+<p class="links">Arjun Agarwal &nbsp; <a href="https://github.com/Arjun-Agarwal7">GitHub</a> <a href="https://www.linkedin.com/in/29aagarwal/">LinkedIn</a> <a href="mailto:29aagarwal@gmail.com">Email</a></p>
+</footer>
+</body>
+</html>
