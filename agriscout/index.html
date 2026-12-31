@@ -8,13 +8,15 @@
 <link rel="canonical" href="https://arjun-agarwal7.github.io/agriscout/">
 <meta property="og:title" content="AgriScout | Arjun Agarwal">
 <meta property="og:description" content="Independent research on detecting crop stress with a smartphone and lightweight AI.">
+<meta property="og:image" content="https://arjun-agarwal7.github.io/images/preview.png">
+<link rel="icon" href="/images/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
 <a href="/">Arjun Agarwal</a>
-<nav><a href="/">Home</a> <a href="/projects/">Projects</a> <a href="/agriscout/" aria-current=page>AgriScout</a> <a href="/about/">About</a></nav>
+<nav><a href="/">Home</a> <a href="/projects/">Projects</a> <a href="/agriscout/" aria-current=page>AgriScout</a> <a href="/about/">About</a> <a href="/resume.pdf">Résumé</a></nav>
 </header>
 <img class="sky" src="/images/sky.svg" alt="Drawing of a drone flying over a field at night">
 <main>
@@ -48,15 +50,24 @@
 
 <h3>Testing it honestly</h3>
 <p>A model can cheat by learning which dataset a photo came from instead of whether the plant is stressed. To rule that out, I scored each source separately and averaged the results. Two of the seven sources only had healthy or only had stressed plants, so they couldn't be scored this way.</p>
+<table>
+<tr><th>Source</th><th>Healthy / stressed</th><th>AUC</th></tr>
+<tr><td>PlantVillage</td><td>600 / 600</td><td>1.000</td></tr>
+<tr><td>Lettuce</td><td>32 / 190</td><td>0.996</td></tr>
+<tr><td>General plant disease</td><td>83 / 147</td><td>0.996</td></tr>
+<tr><td>Cotton</td><td>156 / 188</td><td>0.994</td></tr>
+<tr><td>Cassava</td><td>192 / 600</td><td>0.972</td></tr>
+</table>
 <p>When I went back through my own results in October, I found several mistakes. An earlier lettuce accuracy had come from a different model, and I had overcounted the number of species. The numbers on this page are the corrected ones.</p>
 
 <h3>What the model can and can't tell us</h3>
 <p>The model flags visible signs of stress. It does not diagnose the cause. I used Grad-CAM++ to see which parts of an image influenced a prediction, which helps me check whether the model is looking at the plant or at something in the background.</p>
-<figure><img src="/images/heatmap.jpg" alt="A leaf photo beside its Grad-CAM++ heatmap" onerror="this.parentNode.remove()"></figure>
 <p>There are clear limits. The lettuce test set is small. Cassava was the weakest source, with an AUC of 0.972. Tomato was the only species I held out of training completely, so I can't claim the model works on every crop. Difficult angles and lighting can also shift a score.</p>
 
 <h3>Making it usable</h3>
 <p>I built a mobile app that runs the AI on the device, without internet. You photograph a leaf and see a result with a heatmap showing where the model looked. The app version in my code identifies cassava diseases, using a separate model from the general stress detector above.</p>
+<figure><img src="/images/heatmap.jpg" alt="A spotted yellow cassava leaf next to a heatmap that is brightest over the spotted leaf"><figcaption>A correct call. The model identified bacterial blight, and most of the heat is on the damaged leaf. Some of it is on the background, which is the kind of thing I look for.</figcaption></figure>
+<figure><img src="/images/heatmap-miss.jpg" alt="A healthy cassava leaf next to a heatmap centered on the leaf"><figcaption>A mistake. This leaf is labeled healthy, but the model called it brown streak disease. It looked in the right place and still got the wrong answer. Photos are from public cassava datasets.</figcaption></figure>
 <figure><img src="/images/app-screens.jpg" alt="Screens from the AgriScout app" onerror="this.parentNode.remove()"></figure>
 
 <h3>What V1 could not answer</h3>
@@ -68,6 +79,8 @@
 <p>Can sequences of ordinary smartphone images reveal water or nutrient stress earlier than a model that analyzes each image independently?</p>
 <h3>Learning from public datasets</h3>
 <p>I started with publicly available image datasets that follow plants over time. One is IoT4Lettuce, which tracks lettuce grown under different irrigation and nutrient conditions. I'm using it to explore how a temporal model might learn patterns of growth and change.</p>
+<p>One early lesson: with only 45 plants, bigger was worse. When I retrained a whole network to tell the two watering levels apart, it reached 55.6% balanced accuracy, barely better than guessing. A frozen pretrained network with a simple classifier on top reached 78.5%. My first temporal model has not reliably beaten a version that ignores the order of the photos.</p>
+<p>These results are preliminary. One lettuce variety was only grown at the higher watering level, so the model could be picking up on variety as well as water.</p>
 <h3>Building my own greenhouse dataset</h3>
 <p>I set up a backyard greenhouse experiment with 18 Buttercrunch lettuce plants in three groups of six. I took baseline images before the treatments began, and each plant is photographed twice a day.</p>
 <figure><svg viewBox="0 0 880 170" role="img" aria-label="Experiment: 18 lettuce plants in three groups of six: healthy comparison, water stress, nutrient stress"><rect x="20" y="15" width="260" height="140" fill="none" stroke="#d8d3c4" stroke-width="2"/><text x="150" y="44" font-size="19" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Healthy comparison</text><circle cx="85" cy="76" r="17" fill="#2f8f62"/><text x="85" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H1</text><circle cx="150" cy="76" r="17" fill="#2f8f62"/><text x="150" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H2</text><circle cx="215" cy="76" r="17" fill="#2f8f62"/><text x="215" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H3</text><circle cx="85" cy="122" r="17" fill="#2f8f62"/><text x="85" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H4</text><circle cx="150" cy="122" r="17" fill="#2f8f62"/><text x="150" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H5</text><circle cx="215" cy="122" r="17" fill="#2f8f62"/><text x="215" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">H6</text><rect x="310" y="15" width="260" height="140" fill="none" stroke="#d8d3c4" stroke-width="2"/><text x="440" y="44" font-size="19" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Water stress</text><circle cx="375" cy="76" r="17" fill="#4b7fc4"/><text x="375" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W1</text><circle cx="440" cy="76" r="17" fill="#4b7fc4"/><text x="440" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W2</text><circle cx="505" cy="76" r="17" fill="#4b7fc4"/><text x="505" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W3</text><circle cx="375" cy="122" r="17" fill="#4b7fc4"/><text x="375" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W4</text><circle cx="440" cy="122" r="17" fill="#4b7fc4"/><text x="440" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W5</text><circle cx="505" cy="122" r="17" fill="#4b7fc4"/><text x="505" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">W6</text><rect x="600" y="15" width="260" height="140" fill="none" stroke="#d8d3c4" stroke-width="2"/><text x="730" y="44" font-size="19" font-weight="600" font-family="Georgia,serif" fill="#1f2a44" text-anchor="middle">Nutrient stress</text><circle cx="665" cy="76" r="17" fill="#c08a2e"/><text x="665" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N1</text><circle cx="730" cy="76" r="17" fill="#c08a2e"/><text x="730" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N2</text><circle cx="795" cy="76" r="17" fill="#c08a2e"/><text x="795" y="81" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N3</text><circle cx="665" cy="122" r="17" fill="#c08a2e"/><text x="665" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N4</text><circle cx="730" cy="122" r="17" fill="#c08a2e"/><text x="730" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N5</text><circle cx="795" cy="122" r="17" fill="#c08a2e"/><text x="795" y="127" font-size="14" font-family="Georgia,serif" text-anchor="middle" fill="#fff">N6</text></svg><figcaption>Three groups, six plants each. Every plant has its own ID.</figcaption></figure>

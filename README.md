@@ -12,6 +12,6 @@ Plain HTML and one stylesheet (`style.css`), hosted on GitHub Pages. No build st
 
 Photos go in `images/`. A photo that hasn't been added yet is hidden, so the page still looks right. File names the pages look for:
 
-`me.jpg` `agriscout.jpg` `heatmap.jpg` `app-screens.jpg` `greenhouse.jpg` `time-series.jpg` `vitalz.jpg` `carbon-calculator.jpg` `farmers-market.jpg` `drone.jpg` `opencanvas.jpg` `guitar.jpg` `living-lab.jpg` `mini-farm.jpg` `playing-guitar.jpg` `archery.jpg`
+`me.jpg` `agriscout.jpg` `app-screens.jpg` `greenhouse.jpg` `time-series.jpg` `vitalz.jpg` `carbon-calculator.jpg` `farmers-market.jpg` `drone.jpg` `opencanvas.jpg` `guitar.jpg` `living-lab.jpg` `mini-farm.jpg` `playing-guitar.jpg` `archery.jpg`
 
 Built with help from AI (Claude).
